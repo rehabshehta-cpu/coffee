@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>فنجان هادي | مزاج قاهري فاخر وسينمائي</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- --- 1. GLASSMORPHISM NAVBAR --- -->
+    <header id="mainHeader">
+        <a href="#home" class="brand-logo">
+            فنجان هادي <span class="logo-steam"><i class="fa-solid fa-mug-hot"></i></span>
+        </a>
+        
+        <nav id="navMenu">
+            <ul>
+                <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                <li><a href="#menu" class="nav-link">المنيو الرايق</a></li>
+                <li><a href="#builder" class="nav-link">على مزاجك</a></li>
+                <li><a href="#tracking" class="nav-link">تتبع الطلب</a></li>
+                <li><a href="#about" class="nav-link">حكايتنا</a></li>
+                <li><a href="#reserve" class="nav-link">الحجوزات</a></li>
+            </ul>
+            <a href="#reserve" class="btn-premium header-btn-mobile" style="margin-top: 2rem; width: 100%;">احجز طاولتك</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="cart-icon-btn" onclick="toggleCart(true)">
+                <i class="fa-solid fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCountLabel">0</span>
+            </button>
+            <div class="menu-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <a href="#reserve" class="btn-premium header-btn-desktop" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">احجز طاولتك</a>
+        </div>
+    </header>
+
+    <!-- --- 2. HERO SECTION --- -->
+    <section id="home">
+        <div class="hero-video-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="particles-container" id="particlesContainer"></div>
+        
+        <div class="hero-content">
+            <h1>وراء كل فنجان.. حكاية هادية</h1>
+            <p>تجربة فاخرة اتعملت بالهداوة للأرواح الرايقة والذوق العالي في قلب الزمالك.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn-premium" style="width: 85%; max-width: 280px;">شوف المنيو</a>
+                <a href="#builder" class="btn-premium btn-outline" style="width: 85%; max-width: 280px;">اعمل خلطتك على مزاجك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 7. QUICK REORDER SYSTEM --- -->
+    <div class="reorder-section" id="reorderSystem">
+        <div class="reorder-box">
+            <div class="reorder-user">
+                <h4>يا مرحب بيك تاني.. يا صاحب المزاج العالي</h4>
+                <p>تحب نكرر توليفة قهوتك المحوجة الفاخرة بتاعة امبارح بنقرة واحدة؟</p>
+            </div>
+            <button class="btn-premium" onclick="triggerQuickReorder()" style="padding: 0.8rem 1.5rem; font-size: 0.8rem; border-color: var(--muted-gold);">أعد طلب: فنجان محوج فاخر</button>
+        </div>
+    </div>
+
+    <!-- --- 3. INTERACTIVE MENU SYSTEM --- -->
+    <section id="menu" class="section-padding">
+        <div class="section-title">
+            <h2>قائمة السلطنة والمساء</h2>
+            <p>مستخلصات مصرية أصيلة وحلويات شرقية وغربية صاغها كبار الحرفيين بالهداوة</p>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="switchMenuTab('drinks', this)">مشروبات المزاج</button>
+            <button class="tab-btn" onclick="switchMenuTab('desserts', this)">حاجة حلوة فاخرة</button>
+            <button class="tab-btn" onclick="switchMenuTab('cold', this)">حاجات ساقعة تروقك</button>
+        </div>
+
+        <!-- Tab 1: Drinks -->
+        <div id="drinksGrid" class="menu-grid active">
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=600" alt="قهوة فنجان هادي المحوجة"></div>
+                <h3>قهوة "فنجان هادي" المحوجة</h3>
+                <p>بن يمني فاخر مستورد ومحوج بخلطة هيل ووزر ناعمة، مستخلص على سبرتاية ببطء شديد.</p>
+                <div class="product-price">$12.00</div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=600" alt="السمار المظبوط"></div>
+                <h3>السمار المظبوط</h3>
+                <p>إسبريسو غامق وسميك مستخلص من حبوب بن برازيلية محمصة غامق، مع سكر بني خفيف.</p>
+                <div class="product-price">$14.50</div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1572286258217-40142c1c6a70?q=80&w=600" alt="لاتيه غزل البنات"></div>
+                <h3>لاتيه غزل البنات</h3>
+                <p>إسبريسو مخملي مع حليب مكثف وملمس غزل البنات القاهري الدافئ اللي بيدوب في الفم.</p>
+                <div class="product-price">$13.00</div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1510972527409-cac236c514f5?q=80&w=600" alt="شاي كشري بالنعناع الجبلي"></div>
+                <h3>شاي كشري بالنعناع الجبلي</h3>
+                <p>شاي أسواني نقي، خفيف ورايق، متأصل مع أوراق النعناع المقطوفة من جبال سيناء الفاخرة.</p>
+                <div class="product-price">$9.00</div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Desserts -->
+        <div id="dessertsGrid" class="menu-grid">
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600" alt="تارت بسبوسة مكرملة"></div>
+                <h3>تارت البسبوسة المكرملة</h3>
+                <p>البسبوسة الشرقية على أصولها، مكرملة بالسمن البلدي الفاخر ومغطاة بطبقة قشطة حليب طازجة.</p>
+                <div class="product-price">$16.00</div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=600" alt="عزيزية دمياطي بقرص العسل"></div>
+                <h3>عزيزية دمياطي بقرص العسل</h3>
+                <p>مكرونة الحليب التقليدية المصنوعة بلمسة الأوبرا الفرنسية، مزينة بقطعة كاملة من قرص العسل النقي.</p>
+                <div class="product-price">$15.00</div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600" alt="أم علي بالكرواسون والمسكرات"></div>
+                <h3>أم علي بالكرواسون الفاخر</h3>
+                <p>رقائق الكرواسون الزبدية الغنية مغمورة بحليب مطبوخ ببطء مع مكسرات محمصة ومستكة يونانية.</p>
+                <div class="product-price">$17.50</div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Cold Creations -->
+        <div id="coldGrid" class="menu-grid">
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?q=80&w=600" alt="كولد برو الكركديه"></div>
+                <h3>مستخلص الكركديه الأسواني الفاخر</h3>
+                <p>كركديه أسواني منقوع على البارد لمدة ٢٤ ساعة، رايق ونقي جداً، ومحلى بلمسة عسل سدر خفيفة.</p>
+                <div class="product-price">$11.00</div>
+            </div>
+            <div class="product-card">
+                <div class="product-img-frame"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=600" alt="خروب نقي مثلج"></div>
+                <h3>خروب إسكندراني معتق</h3>
+                <p>خروب طبيعي مكرمل ومستخلص بقطع الثلج الكريستالية النظيفة، خالي تماماً من الألوان الصناعية.</p>
+                <div class="product-price">$13.50</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 4. BUILD YOUR ORDER SECTION --- -->
+    <section id="builder" class="section-padding">
+        <div class="section-title">
+            <h2>اضبط مزاج الخلطة</h2>
+            <p>فصل تفاصيل نكهتك ونوع البن والتحويجة حتة حتة على عينك لايف</p>
+        </div>
+
+        <div class="builder-wrapper">
+            <div class="builder-selectors">
+                <div class="selector-group">
+                    <label>نوع التوليفة</label>
+                    <select id="buildCategory" onchange="updateBuilderProducts()">
+                        <option value="Coffee">مشروبات المزاج (ساخن)</option>
+                        <option value="Dessert">حاجة حلوة فاخرة</option>
+                        <option value="Cold">حاجات ساقعة تروقك</option>
+                    </select>
+                </div>
+                <div class="selector-group">
+                    <label>الطلب الأساسي</label>
+                    <select id="buildProduct" onchange="calculateBuilderPrice()"></select>
+                </div>
+                <div class="selector-group">
+                    <label>حجم الفنجان أو الوعاء</label>
+                    <select id="buildSize" onchange="calculateBuilderPrice()">
+                        <option value="Small">فنجان صغير رايق</option>
+                        <option value="Medium" selected>مج منسق (وسط +$2.00)</option>
+                        <option value="Large">كوب ملكي (كبير +$4.50)</option>
+                    </select>
+                </div>
+                <div class="selector-group">
+                    <label>حباش وتظبيط المزاج (إضافات خاصة)</label>
+                    <div class="extras-grid">
+                        <div class="extra-option" data-price="3.00" onclick="toggleExtraElement(this)">وش قشطة بلدي إضافي (+$3.00)</div>
+                        <div class="extra-option" data-price="2.00" onclick="toggleExtraElement(this)">حليب شوفان عضوي (+$2.00)</div>
+                        <div class="extra-option" data-price="1.50" onclick="toggleExtraElement(this)">تحويجة هيل مستكة زيادة (+$1.50)</div>
+                        <div class="extra-option" data-price="1.50" onclick="toggleExtraElement(this)">كراميل التوفي المدخن (+$1.50)</div>
+                    </div>
+                </div>
+                <div class="selector-group">
+                    <label>العدد (كام فنجان؟)</label>
+                    <div class="qty-box">
+                        <button class="qty-btn" onclick="alterBuildQty(-1)">-</button>
+                        <span class="qty-val" id="buildQtyLabel">1</span>
+                        <button class="qty-btn" onclick="alterBuildQty(1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="builder-preview">
+                <h3 class="preview-title" id="previewTitle">---</h3>
+                <p class="preview-details" id="previewDetails">صياغة معيارية</p>
+                <div class="preview-total" id="previewTotalLabel">$0.00</div>
+                <button class="btn-premium" onclick="commitBuilderToCart()">أضف الخلطة دي للسلة بتاعتك</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 5. LIVE CART SIDEBAR --- -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>حاجاتك المختارة</h3>
+            <button class="cart-close-btn" onclick="toggleCart(false)"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="cart-items-container" id="cartItemsWrapper"></div>
+
+        <div class="cart-summary">
+            <div class="summary-row"><span>المجموع الفرعي</span><span id="subtotalLabel">$0.00</span></div>
+            <div class="summary-row"><span>رسوم الخدمة وتنسيق المزاج</span><span id="serviceFeeLabel">$5.00</span></div>
+            <div class="summary-row total"><span>الحساب كله كاملاً</span><span id="finalTotalLabel">$5.00</span></div>
+        </div>
+
+        <div class="cart-actions">
+            <button class="btn-premium btn-outline" onclick="toggleCart(false)">كمل تصفح المنيو</button>
+            <button class="btn-premium" onclick="executeCheckoutSequence()">الانتقال للدفع الآمن</button>
+        </div>
+    </div>
+
+    <!-- --- 6. ORDER TRACKING SECTION --- -->
+    <section id="tracking" class="section-padding">
+        <div class="section-title">
+            <h2>متابعة السبرتاية لايف</h2>
+            <p>حط رقم بون استلامك وراقب فنجانك وهو بيستوي على نار هادية</p>
+        </div>
+
+        <div class="track-box">
+            <input type="text" class="track-input" id="trackingIDInput" placeholder="حط رقم البون الفاخر (مثال: FH-9821)">
+            <button class="btn-premium" onclick="processTrackingSearch()">راقب فنجانك</button>
+        </div>
+
+        <div class="tracker-display" id="trackerDisplay">
+            <div class="tracker-timeline">
+                <div class="tracker-line-progress" id="trackerLineProgress"></div>
+                <div class="step-node completed"><div class="node-circle"><i class="fa-solid fa-check"></i></div><div class="node-label">اتأكدنا منه</div></div>
+                <div class="step-node active" id="node-prep"><div class="node-circle"><i class="fa-solid fa-fire"></i></div><div class="node-label">بنطحن البن</div></div>
+                <div class="step-node" id="node-brew"><div class="node-circle"><i class="fa-solid fa-flask"></i></div><div class="node-label">ع السبرتاية</div></div>
+                <div class="step-node" id="node-transit"><div class="node-circle"><i class="fa-solid fa-motorcycle"></i></div><div class="node-label">الويتر جاي لك</div></div>
+                <div class="step-node" id="node-delivery"><div class="node-circle"><i class="fa-solid fa-box-open"></i></div><div class="node-label">بالهنا والشفا</div></div>
+            </div>
+
+            <div class="status-card">
+                <i class="fa-solid fa-circle-notch status-icon-anim" id="statusSpinner"></i>
+                <div>
+                    <h4 id="statusHeading" style="font-size: 1.2rem; color: var(--warm-beige);">الباريستا بيظبط توليفة فنجانك دلوقتي</h4>
+                    <p id="statusParagraph" style="font-size: 0.85rem; margin-top: 0.3rem;">حمسنا الحبوب بالملي، وبروتوكول التلقيم على السبرتاية بدأ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 8. ABOUT SECTION --- -->
+    <section id="about" class="section-padding">
+        <div class="about-wrapper">
+            <div class="about-img-frame">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800" alt="Luxury Architecture Interior">
+            </div>
+            <div class="about-content">
+                <h2>سر الهداوة وسلطنة زمان</h2>
+                <p class="highlight">"احنا مش مجرد بنعمل قهوة.. احنا بنظبط إيقاع وسكون ليلتك في قلب القاهرة بالملي."</p>
+                <p>مقهى "فنجان هادي" هو ركن معماري وصوتي اتعمل مخصوص في الزمالك للناس اللي بتهرب من دوشة وزحمة المدينة وعاوزة سكون فاخر، مكان هنا السرعة فيه بتبطأ عشان تتحول لروقان قاهري حقيقي ليه طعم ومعنى.</p>
+                <p>كل حبة بن بتدخل ملاذنا بنستوردها من مزارع حصرية وأخلاقية، وبتتحمص بالراحة عشان نطلع نوتاتها الكامنة، وبتتقدم بحرفية ومزاج عالي جوة أوعية فخارية شيك تليق بيك.</p>
+                <a href="#reserve" class="btn-premium" style="margin-top: 1rem;">اتفضل عِش الأجواء بنفسك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 9. TESTIMONIALS --- -->
+    <section id="testimonials" class="section-padding">
+        <div class="section-title">
+            <h2>بونات وبصمات زوارنا</h2>
+            <p>كلام رايق وشهادات ثناء حقيقية سابوها أصحاب المزاج العالي من زوار أمسياتنا الفاخرة</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="receipt-card">
+                <div class="receipt-header">
+                    <h4>بون محبة وثنا | فنجان هادي</h4>
+                    <div class="date">رقم الإيصال #8821 / 2026.05.14</div>
+                </div>
+                <div class="receipt-body">
+                    "من الصعب جداً في مصر تلاقي ركن محترم بيقدر معنى العزلة والصمت الصوتي الكامل. فنجان القهوة المحوجة هنا رجع لي روقان زمان الفاخر."
+                </div>
+                <div class="receipt-footer">
+                    <span class="customer-name">إيلينا روستوفا</span>
+                    <span class="receipt-stars">★★★★★</span>
+                </div>
+            </div>
+            <div class="receipt-card">
+                <div class="receipt-header">
+                    <h4>بون محبة وثنا | فنجان هادي</h4>
+                    <div class="date">رقم الإيصال #9042 / 2026.05.20</div>
+                </div>
+                <div class="receipt-body">
+                    "الاضاءة والهدوء هنا يودوك عالم تاني شيك جداً. تارت البسبوسة المكرملة مع الكركديه الأسواني الساقع اختراع خيالي مالوش حل."
+                </div>
+                <div class="receipt-footer">
+                    <span class="customer-name">جوليان ك.</span>
+                    <span class="receipt-stars">★★★★★</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- 10. RESERVATION SYSTEM --- -->
+    <section id="reserve" class="section-padding">
+        <div class="section-title">
+            <h2>احجز مكانك في ملاذ الروقان</h2>
+            <p>الترابيزات المتاحة في فروعنا ليلية ومحدودة جداً عشان نحافظ على هدوء وسلطنة المكان</p>
+        </div>
+
+        <div class="reserve-container">
+            <form class="reserve-form" id="luxuryReservationForm">
+                <div class="selector-group">
+                    <label>الاسم بالكامل (صاحب الحجز)</label>
+                    <input type="text" class="track-input" required>
+                </div>
+                <div class="selector-group">
+                    <label>كام فرد؟ (عدد الضيوف)</label>
+                    <select style="background: var(--bg-dark); border: 1px solid rgba(197, 168, 128, 0.15); padding: 1rem; color: var(--cream); border-radius: 0;">
+                        <option>فرد واحد (عزلة وروقان كامل)</option>
+                        <option>فردين</option>
+                        <option>٤ أفراد كحد أقصى</option>
+                    </select>
+                </div>
+                <div class="selector-group">
+                    <label>يوم كام؟ (التاريخ)</label>
+                    <input type="date" class="track-input" required>
+                </div>
+                <div class="selector-group">
+                    <label>الساعة كام بالليل؟ (النطاق الزمني)</label>
+                    <input type="time" class="track-input" required>
+                </div>
+                <div class="selector-group" style="width: 100%;">
+                    <label>طلبات بخصوص الهدوء والإضاءة</label>
+                    <input type="text" class="track-input" placeholder="مثال: ركن معزول بعيد عن ممر الحركة والوهج الضوئي العالي">
+                </div>
+                <button type="submit" class="btn-premium">ارسل طلب تخصيص الطاولة</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- --- LUXURY INTERACTIVE MODALS --- -->
+    <div class="glass-modal-container" id="reservationModal">
+        <div class="glass-modal">
+            <div class="modal-icon"><i class="fa-solid fa-bookmark"></i></div>
+            <h3>طاولتك الخاصة اتأمن حجزها بنجاح</h3>
+            <p>تم حفظ بيانات حجزك الفاخر. المضيف المخصص بتاعنا حجز لك الإحداثيات والركينة الهادية وفي انتظار تشريفك لينا الليلة.</p>
+            <div class="modal-btns">
+                <button class="btn-premium btn-outline" onclick="closeReservationModal()">إغلاق الشاشة</button>
+                <button class="btn-premium" onclick="navigateToTrackingTab()">تابع حالة حجزك</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- 11. FOOTER --- -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>فنجان هادي</h3>
+                <p>تجربة مسائية غامرة اتعملت بدقة مفرطة حول الديكور المعماري الفاخر وعلم استخلاص البن الصافي الأصيل.</p>
+                <p class="footer-quote">"صُنع خصيصاً للأرواح الهادية والمحادثات العميقة والملهمة."</p>
+            </div>
+            <div class="footer-hours">
+                <h4>ساعات السكون والروقان</h4>
+                <p>الاثنين - الخميس: 17:00 - 01:00</p>
+                <p>الجمعة - الأحد: 16:00 - 03:00</p>
+                <p style="color: var(--muted-gold); margin-top: 1rem;">مغلقين تماماً في أوقات الظهيرة الصاخبة.</p>
+            </div>
+            <div class="footer-contact">
+                <h4>عنوان الركن ومواصلته</h4>
+                <p><i class="fa-solid fa-location-dot" style="margin-left: 10px; color: var(--muted-gold);"></i> شارع أبو الفدا، حي الزمالك، القاهرة، مصر</p>
+                <p><i class="fa-solid fa-envelope" style="margin-left: 10px; color: var(--muted-gold);"></i> sanctuary@finganhady.com</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                    <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 فنجان هادي. جميع الحقوق محفوظة وفق أرقى معايير الفخامة والروقان القاهري.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
